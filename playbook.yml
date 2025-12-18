@@ -23,7 +23,6 @@
         source: build
         build: 
           path: "{{ item.path }}"
-        debug: no
         name: "{{ item.name }}"
         tag: "{{ item.tag }}"
       loop: "{{images}}"

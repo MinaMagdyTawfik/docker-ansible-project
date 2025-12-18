@@ -1,12 +1,21 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS builder
 
-COPY appsettings*.json .
+WORKDIR /src
 
-RUN dotnet publish -c Release -o /app/publish --no-restore
+COPY *.csproj ./
 
+RUN dotnet restore 
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+COPY . ./
 
-COPY . .
+RUN dotnet publish -c Release -o /app/publish 
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+
+WORKDIR /app
+
+COPY --from=builder /app/publish ./
+
+EXPOSE 5033
 
 ENTRYPOINT ["dotnet", "API.dll"]

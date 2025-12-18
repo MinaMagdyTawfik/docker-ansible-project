@@ -3,6 +3,10 @@ services:
       build: ./React-Frontend
       networks: 
         - front_back
+      ports:
+       - 8080:80
+      depends_on:
+        - backend
 
     backend: 
       build: ./DotNet-Backend
@@ -10,11 +14,15 @@ services:
         - front_back
         - db_back
       environment:
-        - DB_HOST=service_1
+        - DB_HOST=db
         - DB_PORT=3306
-        - DB_NAME=database_1
+        - DB_NAME=database_2
         - DB_USER=root
         - DB_PASSWORD_FILE=/run/secrets/db_password
+      secrets:
+        - db_password
+      depends_on:
+        - db
 
     db:
       image: mysql:8.0

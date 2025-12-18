@@ -1,10 +1,11 @@
 DOCKER_USERNAME: "minamagdyyy"
 
 images:
-  - name: "{{ DOCKER_USERNAME }}/fronend-react"
+  - name: "{{ DOCKER_USERNAME }}/dotnet-backend"
+    tag: "latest"
+    path: "./DotNet-Backend"
+    
+  - name: "{{ DOCKER_USERNAME }}/react-frontend"
     tag: "latest"
     path: "./React-Frontend"
 
-  - name: "{{ DOCKER_USERNAME }}/backend-dotnet-api"
-    tag: "latest"
-    path: "./DotNet-Backend"
